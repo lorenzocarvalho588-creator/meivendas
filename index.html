@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEI Financeiro — Controle financeiro inteligente para MEI</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#0d0d0d;overflow-x:hidden}
+
+/* HEADER */
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e5e7eb}
+.logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#0d0d0d}
+.logo span{color:#22c55e}
+.header-btn{padding:10px 22px;background:#22c55e;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity 0.2s}
+.header-btn:hover{opacity:0.85}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,#1a2e1c 100%);color:#fff;padding:80px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(34,197,94,0.2),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:#22c55e;padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:24px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 .green{color:#22c55e}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:#a0a0a0;max-width:540px;margin:0 auto 40px;line-height:1.65;font-weight:300}
+.btn-hero{display:inline-block;padding:18px 44px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;letter-spacing:-0.3px}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(34,197,94,0.4)}
+.hero-sub2{font-size:13px;color:#555;margin-top:14px}
+.hero-proof{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.proof-avs{display:flex}
+.proof-av{width:32px;height:32px;border-radius:50%;border:2px solid #0d0d0d;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.proof-av:first-child{margin-left:0}
+.proof-text{font-size:13px;color:#a0a0a0}
+.proof-text strong{color:#fff}
+
+/* NÚMEROS */
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e5e7eb;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}
+.num-item{background:#fff;padding:32px 20px;text-align:center}
+.num-val{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#22c55e;margin-bottom:4px}
+.num-lbl{font-size:13px;color:#6b7280;line-height:1.4}
+
+/* DOR */
+.section{padding:72px 24px;max-width:1000px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#22c55e;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.section-sub{font-size:16px;color:#6b7280;line-height:1.65;max-width:540px}
+
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px}
+.pain-card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:22px;transition:border-color 0.2s}
+.pain-card:hover{border-color:#22c55e}
+.pain-icon{font-size:28px;margin-bottom:12px}
+.pain-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.pain-desc{font-size:13px;color:#6b7280;line-height:1.6}
+
+/* FEATURES */
+.features-bg{background:#f9fafb;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;padding:72px 24px}
+.features-inner{max-width:1000px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:36px}
+.feat-item{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;transition:all 0.2s}
+.feat-item:hover{border-color:#22c55e;transform:translateY(-2px)}
+.feat-icon{font-size:24px;margin-bottom:10px}
+.feat-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.feat-desc{font-size:12px;color:#6b7280;line-height:1.5}
+
+/* PHONE MOCKUP */
+.phone-section{padding:72px 24px;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:680px){.phone-section{grid-template-columns:1fr}}
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:230px;background:#0f1a12;border-radius:36px;border:6px solid #1a2e1c;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.15)}
+.phone-inner{padding:20px 14px 14px}
+.phone-status{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:14px}
+.phone-label{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px;margin-bottom:3px}
+.phone-amount{font-size:30px;font-weight:300;color:#fff;letter-spacing:-1px;margin-bottom:3px}
+.phone-period{font-size:9px;color:rgba(255,255,255,0.3);margin-bottom:14px}
+.phone-minis{display:flex;gap:10px;margin-bottom:14px}
+.phone-mini-lbl{font-size:8px;color:rgba(255,255,255,0.35);margin-bottom:2px}
+.phone-mini-val{font-size:13px;font-weight:500}
+.phone-mini-val.g{color:#4ade80}
+.phone-mini-val.r{color:#f87171}
+.phone-div{height:1px;background:rgba(255,255,255,0.06);margin-bottom:12px}
+.phone-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.phone-row-left{display:flex;align-items:center;gap:7px}
+.phone-dot{width:7px;height:7px;border-radius:50%}
+.phone-name{font-size:10px;color:rgba(255,255,255,0.7)}
+.phone-cat{font-size:8px;color:rgba(255,255,255,0.3);margin-top:1px}
+.phone-val{font-size:10px;font-weight:500}
+.phone-add-btn{margin-top:12px;width:100%;padding:10px;background:#22c55e;border-radius:8px;border:none;font-size:11px;font-weight:700;color:#fff}
+.phone-text h3{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2;margin-bottom:14px}
+.phone-text p{font-size:15px;color:#6b7280;line-height:1.7;margin-bottom:22px}
+.check-list{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#374151;line-height:1.5}
+.check-item::before{content:'✓';color:#22c55e;font-weight:700;flex-shrink:0}
+
+/* DEPOIMENTOS */
+.testi-bg{background:#0d0d0d;padding:72px 24px}
+.testi-inner{max-width:1000px;margin:0 auto}
+.testi-inner .section-title{color:#fff}
+.testi-inner .section-tag{color:#22c55e}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
+.testi-card{background:#1c1c1c;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:24px}
+.testi-stars{color:#22c55e;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.testi-text{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.85);margin-bottom:16px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600;color:#fff}
+.testi-role{font-size:11px;color:#6b7280}
+
+/* PREÇO */
+.pricing{padding:72px 24px;max-width:640px;margin:0 auto;text-align:center}
+.price-card{background:#0d0d0d;border:2px solid #22c55e;border-radius:20px;padding:40px 32px;margin-top:36px;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#22c55e,transparent)}
+.price-badge{display:inline-block;background:#22c55e;color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:100px;margin-bottom:18px;letter-spacing:0.5px}
+.price-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.price-amount{font-family:'Syne',sans-serif;font-size:64px;font-weight:800;letter-spacing:-2px;color:#fff;line-height:1;margin:16px 0 4px}
+.price-amount sup{font-size:24px;vertical-align:top;margin-top:16px;font-weight:400}
+.price-period{font-size:14px;color:#6b7280;margin-bottom:28px}
+.price-div{height:1px;background:rgba(255,255,255,0.08);margin:24px 0}
+.price-feats{display:flex;flex-direction:column;gap:12px;text-align:left;margin-bottom:32px}
+.pf-item{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.85)}
+.pf-item::before{content:'✓';color:#22c55e;font-weight:700;flex-shrink:0}
+.btn-price{display:block;width:100%;padding:16px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;text-align:center}
+.btn-price:hover{opacity:0.9;transform:translateY(-2px)}
+.price-guarantee{font-size:12px;color:#6b7280;margin-top:14px;line-height:1.6}
+.price-annual{background:#1c1c1c;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.pa-left-title{font-size:14px;font-weight:600;color:#fff}
+.pa-left-sub{font-size:12px;color:#6b7280;margin-top:2px}
+.pa-price{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff}
+.pa-eco{font-size:11px;color:#22c55e;margin-top:2px;text-align:right}
+
+/* FAQ */
+.faq{padding:72px 24px;max-width:640px;margin:0 auto}
+.faq-item{border-bottom:1px solid #e5e7eb;padding:18px 0;cursor:pointer}
+.faq-q{font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-icon{font-size:20px;color:#22c55e;transition:transform 0.2s;flex-shrink:0}
+.faq-a{font-size:14px;color:#6b7280;line-height:1.7;max-height:0;overflow:hidden;transition:max-height 0.3s,padding 0.3s;padding-top:0}
+.faq-item.open .faq-a{max-height:200px;padding-top:12px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* CTA FINAL */
+.cta-final{background:linear-gradient(135deg,#0d0d0d,#1a2e1c);padding:90px 24px;text-align:center}
+.cta-final h2{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-1.5px;color:#fff;line-height:1.1;margin-bottom:14px}
+.cta-final p{font-size:17px;color:#a0a0a0;margin-bottom:36px;line-height:1.6}
+
+/* FOOTER */
+footer{border-top:1px solid #e5e7eb;padding:24px 32px;text-align:center;font-size:12px;color:#9ca3af}
+
+@media(max-width:600px){
+  header{padding:14px 16px}
+  .numbers{grid-template-columns:1fr}
+  .price-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MEI<span>Fin</span></div>
+  <a href="https://pay.cakto.com.br/5jo4abe_878694" class="header-btn">Começar agora</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇧🇷 Feito para MEI brasileiro</div>
+  <h1>Você sabe quanto<br><span class="green">lucrou esse mês?</span></h1>
+  <p class="hero-sub">MEI Financeiro organiza tudo automaticamente — entradas, saídas, categorias e relatório pro contador. No celular, em 30 segundos por dia.</p>
+  <a href="https://pay.cakto.com.br/5jo4abe_878694" class="btn-hero">Quero controlar meu financeiro →</a>
+  <p class="hero-sub2">🔒 PIX ou cartão · Cancele quando quiser · Acesso imediato</p>
+  <div class="hero-proof">
+    <div class="proof-avs">
+      <div class="proof-av" style="background:linear-gradient(135deg,#f97316,#ef4444)">J</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">A</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#22c55e,#10b981)">R</div>
+      <div class="proof-av" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">M</div>
+    </div>
+    <div class="proof-text">Junte-se a <strong>centenas de MEIs</strong> que já controlam seu dinheiro</div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="numbers">
+  <div class="num-item"><div class="num-val">15M+</div><div class="num-lbl">MEIs no Brasil sem controle financeiro</div></div>
+  <div class="num-item"><div class="num-val">30s</div><div class="num-lbl">Para registrar um lançamento no app</div></div>
+  <div class="num-item"><div class="num-val">R$97</div><div class="num-lbl">Acesso vitalício — pague uma vez</div></div>
+</div>
+
+<!-- DOR -->
+<section class="section">
+  <div class="section-tag">A realidade de quem é MEI</div>
+  <h2 class="section-title">Isso soa familiar?</h2>
+  <div class="pain-grid">
+    <div class="pain-card"><div class="pain-icon">📓</div><div class="pain-title">Caderno ou planilha bagunçada</div><div class="pain-desc">Começa organizado, mas vai acumulando até virar um caos no fim do mês.</div></div>
+    <div class="pain-card"><div class="pain-icon">😰</div><div class="pain-title">Mistura conta pessoal com PJ</div><div class="pain-desc">Não sabe separar o que é do negócio do que é pessoal — e o contador cobra por isso.</div></div>
+    <div class="pain-card"><div class="pain-icon">🤷</div><div class="pain-title">"Quanto lucrei esse mês?"</div><div class="pain-desc">Trabalhou o mês inteiro mas não sabe se foi lucrativo ou se está no prejuízo.</div></div>
+    <div class="pain-card"><div class="pain-icon">📅</div><div class="pain-title">DAS sempre na correria</div><div class="pain-desc">Lembra da contribuição no último dia e ainda não sabe se tem dinheiro pra pagar.</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg">
+  <div class="features-inner">
+    <div class="section-tag">A solução</div>
+    <h2 class="section-title">Controle financeiro que cabe na rotina</h2>
+    <div class="feat-grid">
+      <div class="feat-item"><div class="feat-icon">⚡</div><div class="feat-title">30 segundos por lançamento</div><div class="feat-desc">Abriu o app, digitou o que entrou ou saiu, pronto. Sem complicação.</div></div>
+      <div class="feat-item"><div class="feat-icon">🤖</div><div class="feat-title">IA categoriza automático</div><div class="feat-desc">"Paguei a conta de luz" — o app já sabe que é Utilidades. Sem você escolher nada.</div></div>
+      <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-title">Lucro em tempo real</div><div class="feat-desc">Abre o app e vê na hora: quanto entrou, saiu e sobrou no mês.</div></div>
+      <div class="feat-item"><div class="feat-icon">📄</div><div class="feat-title">Relatório pro contador</div><div class="feat-desc">Um toque e gera o PDF do mês inteiro pronto para o contador.</div></div>
+      <div class="feat-item"><div class="feat-icon">🔔</div><div class="feat-title">Alerta do DAS</div><div class="feat-desc">Recebe aviso antes do vencimento. Nunca mais paga multa por esquecer.</div></div>
+      <div class="feat-item"><div class="feat-icon">⚖️</div><div class="feat-title">Reforma Tributária</div><div class="feat-desc">Informações sobre Nanoempreendedor e mudanças de 2027 explicadas de forma simples.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHONE + TEXTO -->
+<section class="phone-section">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-inner">
+        <div class="phone-status"><span>09:41</span><span>MEIFin</span></div>
+        <div class="phone-label">LUCRO LÍQUIDO — MAIO 2026</div>
+        <div class="phone-amount">R$3.480</div>
+        <div class="phone-period">Atualizado agora</div>
+        <div class="phone-minis">
+          <div><div class="phone-mini-lbl">RECEITAS</div><div class="phone-mini-val g">R$4.820</div></div>
+          <div><div class="phone-mini-lbl">DESPESAS</div><div class="phone-mini-val r">R$1.340</div></div>
+        </div>
+        <div class="phone-div"></div>
+        <div class="phone-row"><div class="phone-row-left"><div class="phone-dot" style="background:#4ade80"></div><div><div class="phone-name">Serviço prestado</div><div class="phone-cat">Serviços · hoje</div></div></div><div class="phone-val" style="color:#4ade80">+R$850</div></div>
+        <div class="phone-row"><div class="phone-row-left"><div class="phone-dot" style="background:#f87171"></div><div><div class="phone-name">Material trabalho</div><div class="phone-cat">Material · ontem</div></div></div><div class="phone-val" style="color:#f87171">-R$230</div></div>
+        <div class="phone-row"><div class="phone-row-left"><div class="phone-dot" style="background:#4ade80"></div><div><div class="phone-name">Pagamento recebido</div><div class="phone-cat">Serviços · 06/05</div></div></div><div class="phone-val" style="color:#4ade80">+R$600</div></div>
+        <button class="phone-add-btn">+ Novo lançamento</button>
+      </div>
+    </div>
+  </div>
+  <div class="phone-text">
+    <h3>Seu financeiro na palma da mão</h3>
+    <p>Veja em segundos se o mês está bom ou ruim. Sem planilha, sem conta de cabeça.</p>
+    <div class="check-list">
+      <div class="check-item">Dashboard atualizado em tempo real</div>
+      <div class="check-item">Histórico completo de todos os meses</div>
+      <div class="check-item">Gráfico de crescimento mês a mês</div>
+      <div class="check-item">Alerta de DAS vencendo</div>
+      <div class="check-item">Informações da Reforma Tributária</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testi-bg">
+  <div class="testi-inner">
+    <div class="section-tag">Resultados reais</div>
+    <h2 class="section-title">O que MEIs estão falando</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Eu ficava no escuro o mês inteiro. Agora abro o app e sei exatamente quanto lucrei. Mudou tudo pra mim."</div><div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#f97316,#ef4444)">R</div><div><div class="testi-name">Roberto M.</div><div class="testi-role">Eletricista MEI · SP</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"O relatório pro contador que sai automático me salvou horas de trabalho. Nunca mais passei raiva na hora de prestar contas."</div><div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">A</div><div><div class="testi-name">Ana P.</div><div class="testi-role">Designer Freelancer · RJ</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><div class="testi-text">"Simples demais. 30 segundos e tá lançado. Uso todo dia. Vale muito mais que R$47."</div><div class="testi-author"><div class="testi-av" style="background:linear-gradient(135deg,#22c55e,#10b981)">M</div><div><div class="testi-name">Marcos S.</div><div class="testi-role">Cabeleireiro MEI · MG</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section class="pricing">
+  <div class="section-tag" style="text-align:center">Investimento</div>
+  <h2 class="section-title" style="text-align:center">Pague uma vez.<br>Use para sempre.</h2>
+  <p style="text-align:center;color:#6b7280;font-size:15px;margin-top:8px;line-height:1.6">Sem mensalidade. Sem surpresa. Sem cancelamento.</p>
+
+  <!-- URGÊNCIA -->
+  <div style="background:#fff8e6;border:1px solid #f59e0b;border-radius:10px;padding:14px 18px;margin-top:24px;display:flex;align-items:center;gap:10px">
+    <div style="font-size:22px">🔥</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#b45309">OFERTA DE LANÇAMENTO — Vagas limitadas!</div>
+      <div style="font-size:12px;color:#92400e;margin-top:2px">Primeiros clientes pagam R$97 único. Depois sobe para assinatura mensal.</div>
+    </div>
+  </div>
+
+  <div class="price-card" style="margin-top:20px">
+    <div class="price-badge">🏆 ACESSO VITALÍCIO</div>
+    <div class="price-name">MEI Financeiro — Fundador</div>
+    <div style="text-align:center;margin:12px 0 4px">
+      <span style="font-size:14px;color:#6b7280;text-decoration:line-through">De R$47/mês</span>
+    </div>
+    <div class="price-amount"><sup>R$</sup>97</div>
+    <div class="price-period">pagamento único · acesso para sempre</div>
+    <div class="price-div"></div>
+    <div class="price-feats">
+      <div class="pf-item">Lançamentos ilimitados para sempre</div>
+      <div class="pf-item">IA que categoriza automaticamente</div>
+      <div class="pf-item">Dashboard de lucro em tempo real</div>
+      <div class="pf-item">Relatório PDF para o contador</div>
+      <div class="pf-item">Alerta de DAS vencendo</div>
+      <div class="pf-item">Informações da Reforma Tributária</div>
+      <div class="pf-item">Funciona no celular como app</div>
+      <div class="pf-item">Acesso imediato após pagamento</div>
+      <div class="pf-item">Todas as atualizações futuras incluídas</div>
+    </div>
+
+    <!-- COMPARATIVO -->
+    <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:10px;padding:14px;margin-bottom:20px">
+      <div style="font-size:12px;font-weight:600;color:#22c55e;margin-bottom:10px;text-align:center">💰 QUANTO VOCÊ ECONOMIZA</div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+        <span style="color:rgba(255,255,255,0.6)">Assinatura mensal × 12 meses</span>
+        <span style="color:#f87171;text-decoration:line-through">R$564</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+        <span style="color:rgba(255,255,255,0.6)">Acesso vitalício hoje</span>
+        <span style="color:#22c55e;font-weight:700">R$97</span>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,0.08);margin:10px 0"></div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700">
+        <span style="color:#fff">Você economiza</span>
+        <span style="color:#22c55e">R$467 💚</span>
+      </div>
+    </div>
+
+    <a href="https://pay.cakto.com.br/5jo4abe_878694" class="btn-price">Quero acesso vitalício por R$97 →</a>
+    <p class="price-guarantee">🔒 Pagamento seguro · PIX ou cartão · Garantia de 7 dias</p>
+
+    <!-- URGÊNCIA EMBAIXO -->
+    <div style="margin-top:16px;text-align:center;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:12px">
+      <div style="font-size:13px;color:#f87171;font-weight:600">⚠️ Essa oferta é por tempo limitado</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px">Depois volta para R$47/mês — sem acesso vitalício</div>
+    </div>
+  </div>
+
+  <!-- PLANO MENSAL COMO ALTERNATIVA -->
+  <div style="background:#1c1c1c;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-size:14px;font-weight:600;color:#fff">Prefere pagar por mês?</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:2px">Plano mensal disponível — cancele quando quiser</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff">R$47<span style="font-size:14px;font-weight:400;color:#6b7280">/mês</span></div>
+      <a href="https://pay.cakto.com.br/5jo4abe_878694" style="font-size:11px;color:#22c55e;text-decoration:none">Assinar mensalmente →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2 class="section-title" style="text-align:center;margin-bottom:28px">Dúvidas frequentes</h2>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Precisa baixar na App Store? <span class="faq-icon">+</span></div><div class="faq-a">Não! Você acessa pelo navegador do celular e instala direto na tela inicial — igual a um app da loja. Funciona no iPhone e Android.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Como recebo o acesso após pagar? <span class="faq-icon">+</span></div><div class="faq-a">Imediatamente! Após o pagamento confirmado, você recebe o link de acesso no seu email. É só clicar e já começa a usar.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Posso cancelar quando quiser? <span class="faq-icon">+</span></div><div class="faq-a">Sim, sem burocracia. Cancela pelo painel de pagamento em menos de 1 minuto. Sem fidelidade, sem multa.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Funciona para qualquer tipo de MEI? <span class="faq-icon">+</span></div><div class="faq-a">Sim — cabeleireiro, eletricista, designer, motorista, artesão, personal trainer e muito mais. Se você tem MEI, o app funciona para você.</div></div>
+  <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q">Meus dados ficam seguros? <span class="faq-icon">+</span></div><div class="faq-a">Sim. Seus dados ficam salvos no seu próprio celular. Você tem controle total e pode excluir quando quiser.</div></div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Comece hoje.<br>Primeiro lançamento<br>em <span style="color:#22c55e">30 segundos.</span></h2>
+  <p>Mais de 15 milhões de MEIs no Brasil.<br>A maioria ainda usa caderno. Você não precisa ser um deles.</p>
+  <a href="https://pay.cakto.com.br/5jo4abe_878694" class="btn-hero" style="font-size:17px;padding:18px 44px">Quero o MEI Financeiro Pro →</a>
+</section>
+
+<footer>
+  MEI Financeiro · Feito com ❤️ para o empreendedor brasileiro
+</footer>
+
+</body>
+</html>
